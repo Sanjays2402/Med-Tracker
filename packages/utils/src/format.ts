@@ -17,5 +17,20 @@ export const fmtRelative = (d: Date | string) => {
 
 export const fmtPercent = (n: number) => `${Math.round(n)}%`;
 
+/**
+ * Human-readable time range, e.g. "8:00 AM – 9:30 AM". Used across
+ * caregiver digests, dose windows, and quiet-hours labels. When the range
+ * crosses midnight the start day is prefixed, e.g. "Tue, Sep 15, 10:00 PM –
+ * 7:00 AM".
+ */
+export const fmtTimeRange = (start: Date | string, end: Date | string, locale = 'en-US') => {
+  const s = new Date(start);
+  const e = new Date(end);
+  const range = `${fmtTime(s, locale)} – ${fmtTime(e, locale)}`;
+  if (s.toDateString() === e.toDateString()) return range;
+  const day = s.toLocaleDateString(locale, { weekday: 'short', month: 'short', day: 'numeric' });
+  return `${day}, ${range}`;
+};
+
 export const titleCase = (s: string) =>
   s.replace(/\w\S*/g, (t) => t[0]!.toUpperCase() + t.slice(1).toLowerCase());

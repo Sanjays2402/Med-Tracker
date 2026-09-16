@@ -31,6 +31,8 @@ Core flow: add a medication, attach a schedule, the engine generates dose instan
 - Web PWA (Next.js 16, App Router), Expo mobile shell with `expo-notifications`
 - i18n content for en, es, fr, hi
 - Seeded drug content in `content/drugs/` with generated index
+- Shared formatting helpers (`@med/utils`), including `fmtTimeRange` for human-readable
+  time windows ("8:00 AM – 9:30 AM") in digests, dose windows, and quiet-hours labels
 
 ## Stack
 
