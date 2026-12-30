@@ -9,5 +9,5 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "build": "echo 'pure ts'"
   },
-  "dependencies": { "zod": "^3.23.8" }
+  "dependencies": { "zod": "^4.6.6" }
 }
